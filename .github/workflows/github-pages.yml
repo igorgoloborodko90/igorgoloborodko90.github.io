@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - oil-booking-site.zip
+      - photo-control-site.zip
       - energy-saving-site-*.zip
       - .github/workflows/github-pages.yml
   workflow_dispatch:
@@ -39,6 +40,10 @@ jobs:
             [ -f "$archive" ] || continue
             unzip -q "$archive" -d "$RUNNER_TEMP/oil-booking-site"
           done
+          if [ -f photo-control-site.zip ]; then
+            unzip -oq photo-control-site.zip -d "$RUNNER_TEMP/oil-booking-site"
+            test -f "$RUNNER_TEMP/oil-booking-site/screen/photo-control/index.html"
+          fi
           test -f "$RUNNER_TEMP/oil-booking-site/index.html"
           test -f "$RUNNER_TEMP/oil-booking-site/energy-saving/index.html"
       - name: Configure Pages
